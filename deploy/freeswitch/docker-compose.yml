@@ -1,0 +1,34 @@
+# CareConnect + FreeSWITCH on one Linux host (Ubuntu 24.04 / Debian 12 recommended).
+# FreeSWITCH packages: obtain a (free) SignalWire token and build/pull an image, e.g. `safarov/freeswitch` or your own.
+# network_mode: host is used because SIP/RTP need many UDP ports and real IPs.
+services:
+  careconnect:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    command: node server/index.js
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8443"
+      TLS_CERT: /certs/careconnect.crt
+      TLS_KEY: /certs/careconnect.key
+      CARECONNECT_DB: /data/careconnect.db
+    volumes:
+      - ../../:/app:ro
+      - careconnect-data:/data
+      - careconnect-data:/app/data
+      - ./certs:/certs:ro
+  freeswitch:
+    image: safarov/freeswitch:latest
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./autoload_configs/xml_curl.conf.xml:/etc/freeswitch/autoload_configs/xml_curl.conf.xml:ro
+      - ./autoload_configs/event_socket.conf.xml:/etc/freeswitch/autoload_configs/event_socket.conf.xml:ro
+      - ./autoload_configs/modules.conf.xml:/etc/freeswitch/autoload_configs/modules.conf.xml:ro
+      - ./certs/wss.pem:/etc/freeswitch/tls/wss.pem:ro
+      # same path inside both containers so voicemail / recordings / fax land in CareConnect's data folder
+      - careconnect-data:/data
+volumes:
+  careconnect-data:

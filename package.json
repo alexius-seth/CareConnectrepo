@@ -1,0 +1,15 @@
+{
+  "name": "careconnect",
+  "version": "1.0.0",
+  "description": "CareConnect — Hospital Unified Communications & Operations Platform for Ramos General Hospital",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "reset": "rm -f data/careconnect.db data/careconnect.db-wal data/careconnect.db-shm && node server/index.js"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

@@ -1,0 +1,12 @@
+<!-- CareConnect is the brain: FreeSWITCH asks it for users, routing and SIP/Verto config on every request.
+     Replace CARECONNECT_HOST and SECRET with the values shown in CareConnect → PBX & routing → Gateway. -->
+<configuration name="xml_curl.conf" description="CareConnect">
+  <bindings>
+    <binding name="careconnect">
+      <param name="gateway-url" value="http://CARECONNECT_HOST:8080/fs/xml?secret=SECRET" bindings="directory|dialplan|configuration"/>
+      <param name="method" value="POST"/>
+      <param name="timeout" value="5"/>
+      <param name="enable-cacert-check" value="false"/>
+    </binding>
+  </bindings>
+</configuration>

@@ -1,0 +1,5 @@
+<!-- Add inside <network-lists> of acl.conf.xml (static part). Allows CareConnect to reach the Event Socket. -->
+<list name="careconnect" default="deny">
+  <node type="allow" cidr="CARECONNECT_IP/32"/>
+  <node type="allow" cidr="127.0.0.1/32"/>
+</list>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telemedicine Visit</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="login" id="meet">
+    <div class="login-card">
+      <div class="brand"><div class="brand-mark">+</div><div><b style="font-size:18px">CareConnect</b><div class="muted small">Telemedicine visit</div></div></div>
+      <h1 id="room-title">Join your consultation</h1>
+      <p class="muted" style="margin:6px 0 0">Your clinician sent you this private link. Allow camera and microphone when your browser asks.</p>
+      <form id="join-form">
+        <label class="f">Your full name<input type="text" name="name" required maxlength="60" autocomplete="name"></label>
+        <label class="row small"><input type="checkbox" name="consent" required> I agree that this video consultation is conducted under the hospital's privacy notice (RA 10173). It may be recorded only with my consent.</label>
+        <div class="err" id="err"></div>
+        <button class="btn primary lg" type="submit">Join visit</button>
+      </form>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div id="overlay-root"></div>
+  <script type="module" src="/js/meet.js"></script>
+</body>
+</html>

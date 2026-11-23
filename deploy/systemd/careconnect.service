@@ -1,0 +1,22 @@
+[Unit]
+Description=CareConnect hospital communications platform
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=careconnect
+WorkingDirectory=/opt/careconnect
+ExecStart=/usr/bin/node server/index.js
+Environment=HOST=0.0.0.0
+Environment=PORT=8443
+Environment=TLS_CERT=/etc/careconnect/tls/careconnect.crt
+Environment=TLS_KEY=/etc/careconnect/tls/careconnect.key
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/careconnect/data
+
+[Install]
+WantedBy=multi-user.target

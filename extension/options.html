@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CareConnect Click-to-Call</title>
+<style>body{font:14px system-ui;margin:16px;width:340px;color:#0f172a}label{display:block;margin:10px 0 4px;font-weight:600}input{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}button{margin-top:14px;padding:9px 14px;border:0;border-radius:8px;background:#0e7490;color:#fff;font-weight:600;cursor:pointer}small{color:#64748b}</style>
+</head><body>
+<h3 style="margin:0 0 6px">CareConnect Click-to-Call</h3>
+<small>Ask IT for an API key with the <b>calls</b> scope (Admin → System → API).</small>
+<label>CareConnect server</label><input id="server" placeholder="https://careconnect.hospital.local">
+<label>API key</label><input id="apiKey" type="password" placeholder="ccak_…">
+<label>My extension (optional)</label><input id="ext" placeholder="1411">
+<label>Quick dial</label><input id="quick" placeholder="Number to call now">
+<button id="save">Save</button> <button id="dial">Call</button>
+<p id="msg"></p>
+<script src="options.js"></script>
+</body></html>

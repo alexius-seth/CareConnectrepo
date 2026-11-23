@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CareConnect Wireframes</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  :root { --ink:#1f2933; --mute:#6b7785; --line:#9aa5b1; --soft:#e4e7eb; --fill:#f5f7fa; --acc:#0e7490; --red:#c0392b; --amber:#c27c0e; --green:#2f855a; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font: 10px/1.35 -apple-system, "Helvetica Neue", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 297mm; height: 210mm; padding: 11mm 12mm 9mm; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  .ph { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5px solid var(--ink); padding-bottom: 5px; margin-bottom: 8px; }
+  .ph h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+  .ph .sub { color: var(--mute); font-size: 10px; margin-top: 2px; }
+  .ph .pg { font-size: 9px; color: var(--mute); text-align: right; }
+  .foot { position: absolute; bottom: 5mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; font-size: 8px; color: var(--mute); }
+  .body { flex: 1; display: grid; grid-template-columns: 1fr 58mm; gap: 8mm; min-height: 0; }
+  .body.full { grid-template-columns: 1fr; align-content: start; }
+  .dark .btn { color: #1f2933; } .dark .btn.r, .dark .btn.p { color: #fff; }
+  .notes { font-size: 9.5px; }
+  .notes h3 { font-size: 10.5px; margin: 0 0 4px; }
+  .notes ol { margin: 0; padding-left: 15px; } .notes li { margin-bottom: 4px; }
+  .notes .tag { display: inline-block; font-size: 8px; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-left: 3px; color: var(--mute); }
+  /* ---- wireframe primitives ---- */
+  .wf { border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .chrome { height: 16px; border-bottom: 1px solid var(--line); background: var(--fill); display: flex; align-items: center; gap: 4px; padding: 0 6px; font-size: 8px; color: var(--mute); }
+  .chrome i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--line); display: inline-block; }
+  .chrome .url { margin-left: 8px; border: 1px solid var(--line); border-radius: 3px; padding: 0 6px; background: #fff; flex: 1; max-width: 60%; }
+  .shell { flex: 1; display: grid; grid-template-columns: 30mm 1fr; min-height: 0; }
+  .side { border-right: 1px solid var(--line); background: #eef1f4; padding: 5px 4px; font-size: 7.5px; }
+  .side .logo { font-weight: 700; font-size: 8.5px; margin-bottom: 5px; display: flex; gap: 3px; align-items: center; }
+  .side .logo b { width: 10px; height: 10px; border: 1.2px solid var(--ink); border-radius: 2px; display: inline-block; }
+  .side div.n { padding: 2px 3px; border-radius: 3px; display: flex; justify-content: space-between; }
+  .side div.n.on { background: var(--ink); color: #fff; }
+  .main { padding: 6px 8px; display: flex; flex-direction: column; gap: 5px; min-width: 0; overflow: hidden; position: relative; }
+  .topbar { height: 15px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 6px; font-size: 7.5px; color: var(--mute); }
+  .h { font-weight: 700; font-size: 10px; } .hs { color: var(--mute); font-size: 7.5px; }
+  .row { display: flex; gap: 5px; align-items: center; } .row.w { flex-wrap: wrap; } .g { flex: 1; min-width: 0; }
+  .col { display: flex; flex-direction: column; gap: 5px; }
+  .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 5px; } .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; } .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .card { border: 1px solid var(--line); border-radius: 4px; padding: 4px 5px; background: #fff; min-width: 0; }
+  .card .t { font-weight: 700; font-size: 8px; margin-bottom: 3px; display: flex; justify-content: space-between; align-items: center; }
+  .kpi { border: 1px solid var(--line); border-radius: 4px; padding: 3px 5px; } .kpi .l { font-size: 6.5px; color: var(--mute); } .kpi .v { font-size: 12px; font-weight: 800; }
+  .kpi.alert { border-color: var(--red); background: #fdecea; }
+  .ln { height: 4px; background: var(--soft); border-radius: 2px; margin: 2px 0; } .ln.s { width: 40%; } .ln.m { width: 65%; } .ln.d { background: #cfd5db; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ink); border-radius: 3px; padding: 1px 5px; font-size: 7px; white-space: nowrap; background: #fff; }
+  .btn.p { background: var(--ink); color: #fff; } .btn.r { background: var(--red); border-color: var(--red); color: #fff; } .btn.gr { background: var(--green); border-color: var(--green); color: #fff; }
+  .chip { display: inline-block; border: 1px solid var(--line); border-radius: 8px; padding: 0 4px; font-size: 6.5px; color: var(--mute); }
+  .chip.r { border-color: var(--red); color: var(--red); } .chip.a { border-color: var(--amber); color: var(--amber); } .chip.gn { border-color: var(--green); color: var(--green); }
+  .in { border: 1px solid var(--line); border-radius: 3px; height: 11px; font-size: 6.5px; color: var(--mute); padding: 0 4px; display: flex; align-items: center; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 6.8px; } .tbl th { text-align: left; color: var(--mute); font-weight: 600; border-bottom: 1px solid var(--line); padding: 1.5px 3px; } .tbl td { border-bottom: 1px solid var(--soft); padding: 2px 3px; }
+  .img { background: repeating-linear-gradient(45deg, #f1f3f5 0 4px, #e6e9ed 4px 8px); border: 1px solid var(--line); border-radius: 4px; display: grid; place-items: center; color: var(--mute); font-size: 7px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; border: 1px solid var(--ink); } .dot.f { background: var(--ink); } .dot.g { background: var(--green); border-color: var(--green); } .dot.r { background: var(--red); border-color: var(--red); } .dot.a { background: var(--amber); border-color: var(--amber); }
+  .num { position: absolute; width: 13px; height: 13px; border-radius: 50%; background: var(--acc); color: #fff; font-size: 7.5px; font-weight: 700; display: grid; place-items: center; z-index: 5; box-shadow: 0 0 0 1.5px #fff; }
+  .nn { display: inline-grid; width: 12px; height: 12px; border-radius: 50%; background: var(--acc); color: #fff; font-size: 7px; font-weight: 700; place-items: center; margin-right: 3px; vertical-align: 1px; }
+  .phone { position: absolute; right: 6px; bottom: 6px; width: 34mm; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; font-size: 7px; }
+  .phone .ph2 { background: var(--ink); color: #fff; padding: 2px 5px; border-radius: 4px 4px 0 0; }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; } .keys span { border: 1px solid var(--line); border-radius: 3px; text-align: center; padding: 1.5px 0; font-weight: 700; }
+  .alarm { position: absolute; inset: 9% 7%; background: #1d4ed8; color: #fff; border-radius: 8px; display: grid; place-items: center; text-align: center; padding: 8px; box-shadow: 0 0 0 600px #00000055; z-index: 4; }
+  .alarm .big { font-size: 18px; font-weight: 900; letter-spacing: .05em; }
+  .mini { font-size: 7px; color: var(--mute); }
+  .cap { font-size: 7.5px; color: var(--mute); text-align: center; margin-top: 2px; }
+  .dark { background: #0e1a22; color: #e5edf3; } .dark .card, .dark .kpi { background: #13232d; border-color: #2c4554; color: #e5edf3; } .dark .ln { background: #2c4554; }
+  .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 9px; }
+  .box { border: 1.5px solid var(--ink); border-radius: 6px; padding: 6px 8px; background: #fff; }
+  .box h4 { margin: 0 0 3px; font-size: 10px; } .box p { margin: 0; color: var(--mute); font-size: 8.5px; }
+  .arch { display: grid; gap: 8px; }
+  .status td, .status th { font-size: 8.5px; padding: 3px 5px; }
+  .ok { color: var(--green); font-weight: 700; } .wait { color: var(--amber); font-weight: 700; } .todo { color: var(--mute); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- =============================== 1. COVER =============================== -->
+<section class="page" style="justify-content:center">
+  <div style="display:flex;gap:14mm;align-items:center">
+    <div style="flex:1">
+      <div class="mini" style="letter-spacing:.2em;font-size:9px">WIREFRAME SET · AS BUILT</div>
+      <h1 style="font-size:40px;margin:6px 0 4px;letter-spacing:-.02em">CareConnect</h1>
+      <div style="font-size:15px;color:var(--mute)">Hospital Unified Communications &amp; Operations Platform</div>
+      <div style="font-size:13px;margin-top:3px">Ramos General Hospital</div>
+      <div style="margin-top:16px;font-size:10px;line-height:1.6;max-width:150mm">
+        This document shows every screen that has been built so far, drawn as low-fidelity wireframes, with numbered call-outs explaining what each part does.
+        It covers the staff console, the clinical modules (emergency codes, nurse call), the softphone and contact center, telemedicine, the administration consoles,
+        and the bedside, patient and TV displays. The final pages summarise the system architecture and the build status.
+      </div>
+      <div class="legend" style="margin-top:16px;max-width:170mm">
+        <div><span class="nn">1</span> Numbered call-out (explained on the right)</div>
+        <div><span class="btn p">Primary</span> <span class="btn">Button</span></div>
+        <div><span class="ln" style="display:inline-block;width:40px;vertical-align:middle"></span> Text placeholder</div>
+        <div><span class="chip r">alert</span> <span class="chip a">warning</span> <span class="chip gn">ok</span> Status chips</div>
+      </div>
+    </div>
+    <div style="width:92mm">
+      <div class="wf" style="height:62mm">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">careconnect · Command Center</span></div>
+        <div class="shell">
+          <div class="side"><div class="logo"><b></b>CareConnect</div><div class="n on">Command Center</div><div class="n">Operator Panel</div><div class="n">Emergency Codes</div><div class="n">Nurse Call</div><div class="n">Contact Center</div><div class="n">Messaging</div></div>
+          <div class="main"><div class="grid4"><div class="kpi alert"><div class="l">Codes</div><div class="v">1</div></div><div class="kpi"><div class="l">Nurse calls</div><div class="v">3</div></div><div class="kpi"><div class="l">Waiting</div><div class="v">2</div></div><div class="kpi"><div class="l">SLA</div><div class="v">94%</div></div></div>
+            <div class="card"><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div><div class="card"><div class="ln"></div><div class="ln m"></div></div></div>
+        </div>
+      </div>
+      <div class="cap">Staff console — desktop layout</div>
+    </div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes · Ramos General Hospital</span><span>Prepared 14 Nov 2026</span></div>
+</section>
+
+<!-- =============================== 2. SITE MAP =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Site map &amp; roles</h1><div class="sub">Every screen and who can see it</div></div><div class="pg">2</div></div>
+  <div class="body full">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px">
+      <div class="box"><h4>Sign-in</h4><p>Username + password · 2FA code · Microsoft (Entra ID) single sign-on · forced password change · account lockout</p></div>
+      <div class="box" style="grid-column:span 4;background:var(--fill)"><h4>Staff console (one app, menu adapts to role)</h4><p>Sidebar navigation · status selector · live emergency-code strip · softphone dock on every screen · realtime updates</p></div>
+      <div class="box"><h4>Operations</h4><p>Command Center · Operator Panel · Wallboard (TV)</p></div>
+      <div class="box"><h4>Clinical</h4><p>Emergency Codes · Nurse Call · On-Call Roster · Overhead Paging</p></div>
+      <div class="box"><h4>Contact center</h4><p>Queues &amp; agent desktop · IVR simulator · Callbacks · Omnichannel inbox (SMS / Viber / Messenger)</p></div>
+      <div class="box"><h4>Communication</h4><p>Softphone · Messaging · Voicemail · Meetings &amp; telemedicine · Fax · Directory · Contacts</p></div>
+      <div class="box"><h4>Personal</h4><p>My settings: forwarding, voicemail, boss/secretary, ringtones, 2FA, push, speed dials</p></div>
+      <div class="box"><h4>Reports</h4><p>KPIs · charts · call records (CSV) · Recordings</p></div>
+      <div class="box"><h4>Administration</h4><p>Users &amp; extensions · import/export · settings · audit trail</p></div>
+      <div class="box"><h4>PBX &amp; routing</h4><p>Gateway · trunks · inbound/outbound routes · IVR menus · hours &amp; holidays · prompts &amp; music · block list &amp; PINs · speed dial · rates · IP phones · call settings</p></div>
+      <div class="box"><h4>System</h4><p>Security · API &amp; interfaces · integrations · notifications · backup · health · troubleshooting · event log</p></div>
+      <div class="box"><h4>Outside the console</h4><p>Bedside tablet · Patient telemedicine page · Chrome click-to-call extension · Installable app (PWA)</p></div>
+    </div>
+    <table class="tbl status" style="margin-top:9px">
+      <tr><th>Role</th><th>Typical user</th><th>Extra access beyond every staff member</th></tr>
+      <tr><td><b>Administrator</b></td><td>IT</td><td>Everything, including Administration, PBX &amp; routing, System</td></tr>
+      <tr><td><b>Switchboard operator</b></td><td>Telephone operators</td><td>Answer any queue, IVR simulator, overhead paging, on-call editing, call monitoring, recordings, omnichannel inbox, callbacks</td></tr>
+      <tr><td><b>Charge nurse</b></td><td>Ward leads</td><td>Resolve codes, paging, room assignments, on-call editing, call monitoring, reports</td></tr>
+      <tr><td><b>Physician</b> · <b>Nurse</b> · <b>Staff</b></td><td>Clinical &amp; support staff</td><td>Physicians: resolve codes, reports, host meetings · Nurses: handle nurse calls · Staff: send fax · Everyone: call a code, call, message, voicemail</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>2</span></div>
+</section>
+
+<!-- =============================== 3. COMMAND CENTER =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Command Center (dashboard)</h1><div class="sub">Home screen for every user — the hospital at a glance</div></div><div class="pg">3</div></div>
+  <div class="body">
+    <div class="wf">
+      <div class="chrome"><i></i><i></i><i></i><span class="url">/#/dashboard</span></div>
+      <div class="shell">
+        <div class="side"><div class="logo"><b></b>CareConnect</div>
+          <div class="n on">Command Center</div><div class="n">Operator Panel</div><div class="n">Emergency Codes <span class="chip r">1</span></div><div class="n">Nurse Call <span class="chip r">3</span></div><div class="n">Contact Center <span class="chip">2</span></div><div class="n">Callbacks</div><div class="n">Omnichannel inbox</div><div class="n">On-Call Roster</div><div class="n">Messaging <span class="chip">4</span></div><div class="n">Voicemail</div><div class="n">Meetings &amp; telemed</div><div class="n">Overhead Paging</div><div class="n">Directory</div><div class="n">Contacts</div><div class="n">Fax</div><div class="n">Reports</div><div class="n">Recordings</div><div class="n">My settings</div><div class="n">Administration</div><div class="n">PBX &amp; routing</div><div class="n">System</div>
+          <span class="num" style="left:22mm;top:30mm">1</span></div>
+        <div style="display:flex;flex-direction:column;min-width:0">
+          <div class="topbar"><span class="chip r" style="margin-right:auto">🚨 Code Blue · Room 308 bed A · 0:41</span><span class="in" style="width:60px">● Available ▾</span><span>System Administrator · ext 1000</span><span class="dot"></span>
+            <span class="num" style="left:40mm;top:2px">2</span><span class="num" style="right:30mm;top:2px">3</span></div>
+          <div class="main">
+            <div class="row"><div class="g"><div class="h">Command Center</div><div class="hs">Ramos General Hospital · live operations overview</div></div><span class="btn">📺 Wallboard</span><span class="btn">Full analytics</span></div>
+            <div class="grid4" style="grid-template-columns:repeat(7,1fr);position:relative"><div class="kpi alert"><div class="l">Active codes</div><div class="v">1</div></div><div class="kpi"><div class="l">Open nurse calls</div><div class="v">3</div></div><div class="kpi"><div class="l">Callers waiting</div><div class="v">2</div></div><div class="kpi"><div class="l">Calls today</div><div class="v">167</div></div><div class="kpi"><div class="l">Queue SLA</div><div class="v">94%</div></div><div class="kpi"><div class="l">Nurse response</div><div class="v">41s</div></div><div class="kpi"><div class="l">Staff online</div><div class="v">28/36</div></div>
+              <span class="num" style="left:-4px;top:-5px">4</span></div>
+            <div class="grid2">
+              <div class="col">
+                <div class="card" style="position:relative"><div class="t">Emergency codes <span class="btn">Call a code</span></div><div class="row"><span class="dot r"></span><div class="g"><div class="ln m"></div><div class="ln s"></div></div><span class="mini">0:41</span><span class="btn r">Respond</span><span class="btn">All clear</span></div><span class="num" style="right:-3px;top:-4px">5</span></div>
+                <div class="card" style="position:relative"><div class="t">Nurse calls <span class="btn">Open board</span></div><div class="row"><span class="g"><div class="ln m"></div></span><span class="mini">1:12</span><span class="btn p">Accept</span><span class="btn">Done</span></div><div class="row"><span class="g"><div class="ln m"></div></span><span class="mini">0:20</span><span class="btn p">Accept</span><span class="btn">Done</span></div><span class="num" style="right:-3px;top:-4px">6</span></div>
+                <div class="card" style="position:relative"><div class="t">Call traffic · last 24 hours</div><div style="display:flex;align-items:flex-end;gap:2px;height:30px">
+                  <div style="flex:1;height:20%;background:#cfd5db"></div><div style="flex:1;height:40%;background:#cfd5db"></div><div style="flex:1;height:70%;background:#9aa5b1"></div><div style="flex:1;height:90%;background:#9aa5b1"></div><div style="flex:1;height:60%;background:#9aa5b1"></div><div style="flex:1;height:80%;background:#9aa5b1"></div><div style="flex:1;height:50%;background:#cfd5db"></div><div style="flex:1;height:30%;background:#cfd5db"></div><div style="flex:1;height:55%;background:#9aa5b1"></div><div style="flex:1;height:75%;background:#9aa5b1"></div><div style="flex:1;height:35%;background:#cfd5db"></div><div style="flex:1;height:15%;background:#cfd5db"></div></div></div>
+              </div>
+              <div class="col">
+                <div class="card" style="position:relative"><div class="t">Call queues <span class="btn">Contact center</span></div><table class="tbl"><tr><td>ER Hotline</td><td>2</td><td>96%</td></tr><tr><td>OPD Appointments</td><td>0</td><td>90%</td></tr><tr><td>Billing</td><td>0</td><td>88%</td></tr></table><span class="num" style="right:-3px;top:-4px">7</span></div>
+                <div class="card"><div class="t">On call now</div><div class="row"><div class="g"><div class="ln m"></div></div><span class="btn">82700</span></div><div class="row"><div class="g"><div class="ln m"></div></div><span class="btn">82000</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phone"><div class="ph2">📞 Ext 1000 · Available ▴</div><span class="num" style="left:-6px;top:-6px">8</span></div>
+    </div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Sidebar menu</b> — adapts to the user's role; red/blue badges count open codes, nurse calls, waiting callers, unread messages and new voicemail.</li>
+      <li><b>Live code strip</b> — any active emergency code flashes here on every screen, with a running timer; click to jump to Emergency Codes.</li>
+      <li><b>My status</b> — Available, Busy, Do not disturb, Away, On break. Drives call routing and the presence dots everywhere.</li>
+      <li><b>KPI tiles</b> — turn red/amber when something needs attention (active code, escalated nurse call, long queue).</li>
+      <li><b>Active codes</b> with one-tap <i>Respond</i> and <i>All clear</i>.</li>
+      <li><b>Bedside requests</b> sorted by priority with timers; accept or close from here.</li>
+      <li><b>Queue board</b> — waiting callers, logged-in agents, service level.</li>
+      <li><b>Softphone dock</b> — present on every screen; expands into the dialer (page 8).</li>
+    </ol></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>3</span></div>
+</section>
+
+<!-- =============================== 4. OPERATOR PANEL =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Operator Panel</h1><div class="sub">Switchboard view — every extension's live status, click to call</div></div><div class="pg">4</div></div>
+  <div class="body">
+    <div class="wf"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/operator</span></div>
+      <div class="main">
+        <div class="row"><div class="g"><div class="h">Operator Panel</div><div class="hs">Real-time presence · 28 online · click any tile to call</div></div><span class="in" style="width:90px">Search name, ext, role…</span><span class="in" style="width:80px">All departments ▾</span><span class="num" style="right:3mm;top:3mm">1</span></div>
+        <div class="grid2">
+          <div class="card" style="position:relative"><div class="row mini" style="margin-bottom:3px"><span class="dot g"></span>Available <span class="dot" style="background:#2563eb;border-color:#2563eb"></span>On a call <span class="dot r"></span>Busy <span class="dot a"></span>Away <span class="dot"></span>Offline</div>
+            <div class="row"><b style="font-size:8px" class="g">Cardiology · 2nd floor</b><span class="btn">📞 Ring group 2700</span></div>
+            <div class="grid3" style="margin:3px 0 6px"><div class="card row"><span class="dot g"></span><div class="g"><div class="ln m"></div><div class="mini">1701 · Available</div></div></div><div class="card row"><span class="dot" style="background:#2563eb;border-color:#2563eb"></span><div class="g"><div class="ln m"></div><div class="mini">1702 · On a call</div></div></div><div class="card row"><span class="dot"></span><div class="g"><div class="ln m"></div><div class="mini">1703 · Offline</div></div></div></div>
+            <div class="row"><b style="font-size:8px" class="g">Emergency Room · ground floor</b><span class="btn">📞 Ring group 2000</span></div>
+            <div class="grid3" style="margin:3px 0 6px"><div class="card row"><span class="dot g"></span><div class="g"><div class="ln m"></div><div class="mini">1101</div></div></div><div class="card row"><span class="dot a"></span><div class="g"><div class="ln m"></div><div class="mini">1102</div></div></div><div class="card row"><span class="dot g"></span><div class="g"><div class="ln m"></div><div class="mini">1111</div></div></div><div class="card row"><span class="dot r"></span><div class="g"><div class="ln m"></div><div class="mini">1112</div></div></div></div>
+            <div class="row"><b style="font-size:8px" class="g">Medical Ward · 3rd floor</b><span class="btn">📞 Ring group 2300</span></div>
+            <div class="grid3" style="margin-top:3px"><div class="card row"><span class="dot g"></span><div class="g"><div class="ln m"></div></div></div><div class="card row"><span class="dot g"></span><div class="g"><div class="ln m"></div></div></div><div class="card row"><span class="dot"></span><div class="g"><div class="ln m"></div></div></div></div>
+            <span class="num" style="left:-4px;top:12mm">2</span><span class="num" style="right:-4px;top:5mm">3</span></div>
+          <div class="col">
+            <div class="card" style="position:relative"><div class="t">Live internal calls <span class="chip">2</span></div><div class="row"><span class="dot" style="background:#2563eb;border-color:#2563eb"></span><div class="g"><div class="ln m"></div><div class="mini">Connected · internal</div></div><span class="mini">3:12</span></div><div class="row"><span class="dot a"></span><div class="g"><div class="ln m"></div><div class="mini">Ringing 2 · ring group</div></div><span class="mini">0:09</span></div><span class="num" style="right:-3px;top:-4px">4</span></div>
+            <div class="card" style="position:relative"><div class="t">Waiting callers</div><div class="row"><span class="dot r"></span><div class="g"><div class="ln m"></div><div class="mini">0917 … · ER Hotline</div></div><span class="mini">0:21</span><span class="btn gr">Answer</span></div><span class="num" style="right:-3px;top:-4px">5</span></div>
+            <div class="card"><div class="t">On-call quick dial</div><div class="row"><div class="g"><div class="ln m"></div></div><span class="btn">82700</span></div><div class="row"><div class="g"><div class="ln m"></div></div><span class="btn">82100</span></div></div>
+          </div>
+        </div>
+      </div></div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Search &amp; filter</b> by name, extension, job title or department.</li>
+      <li><b>Extension tiles</b> grouped by department, each with a live presence dot (available / on a call / busy / DND / away / offline). One click places a call.</li>
+      <li><b>Ring-group button</b> rings every available member of the department; wards hunt nurse-by-nurse.</li>
+      <li><b>Live calls</b> in the building with duration — supervisors can listen / whisper / barge with *90/*91/*92 + ext.</li>
+      <li><b>Waiting outside callers</b> from all queues, highest priority first, with one-click Answer.</li>
+    </ol>
+    <h3 style="margin-top:8px">Also on this level</h3><p class="mini" style="font-size:8.5px">Directory (staff, ring groups, dial plan) and Contacts (shared + personal phonebook, VIP flag, CSV import/export) use the same table pattern with Call and Message buttons.</p></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>4</span></div>
+</section>
+
+<!-- =============================== 5. EMERGENCY CODES =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Emergency Codes</h1><div class="sub">One tap: full-screen alarm, overhead voice page, STAT message, responder tracking</div></div><div class="pg">5</div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm">
+      <div><div class="wf" style="height:118mm"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/codes</span></div>
+        <div class="main">
+          <div class="h">Emergency Codes</div>
+          <div class="card" style="position:relative"><div class="t">Call a code <span class="mini">Every staff member can call a code</span></div>
+            <div class="grid3"><div class="card" style="background:#1d4ed8;color:#fff;border:0">Code Blue<div class="mini" style="color:#dbe4ff">Cardiac arrest</div></div><div class="card" style="background:#64748b;color:#fff;border:0">Code White<div class="mini" style="color:#eee">Pediatric</div></div><div class="card" style="background:#dc2626;color:#fff;border:0">Code Red<div class="mini" style="color:#fee">Fire</div></div><div class="card" style="background:#db2777;color:#fff;border:0">Code Pink<div class="mini" style="color:#fee">Infant abduction</div></div><div class="card" style="background:#ea580c;color:#fff;border:0">Code Orange<div class="mini" style="color:#fee">Mass casualty</div></div><div class="card" style="background:#475569;color:#fff;border:0">Code Gray / Silver / Black / Green / Yellow</div></div>
+            <span class="num" style="right:-3px;top:-4px">1</span></div>
+          <div class="card" style="position:relative"><div class="t">Active codes <span class="chip r">1 active</span></div><div class="row"><span class="dot r"></span><div class="g"><b style="font-size:7.5px">Code Blue</b> <span class="chip">Room 308 bed A · Medical Ward</span><div class="mini">called by Dr. … · 2 responding: …</div></div><span class="mini">0:41</span><span class="chip gn">Responding</span><span class="btn">All clear</span></div><span class="num" style="right:-3px;top:-4px">2</span></div>
+          <div class="card" style="position:relative"><div class="t">Recent history</div><table class="tbl"><tr><th>Code</th><th>Location</th><th>First response</th><th>Duration</th><th>Outcome</th></tr><tr><td>Code Blue</td><td>Room 305</td><td>38s</td><td>22:10</td><td>ROSC achieved</td></tr><tr><td>Code Red</td><td>Kitchen</td><td>51s</td><td>14:02</td><td>All clear</td></tr></table><span class="num" style="right:-3px;top:-4px">3</span></div>
+        </div></div><div class="cap">Code board</div></div>
+      <div><div class="wf" style="height:118mm"><div class="chrome"><i></i><i></i><i></i><span class="url">any screen — responder's console</span></div>
+        <div class="main" style="background:#f0f2f4;flex:1"><div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
+          <div class="alarm"><div><div class="mini" style="color:#dbe4ff;letter-spacing:.2em">EMERGENCY</div><div class="big">CODE BLUE</div><div style="font-size:8px">Adult cardiac / respiratory arrest</div><div style="font-size:11px;font-weight:800;margin-top:5px">Room 308 bed A</div><div style="font-size:7.5px">Medical Ward — 72F unresponsive, CPR started</div><div style="font-size:7px;margin:3px 0 7px">Called by Dr. … · 0:05 ago · 0 responding</div><div class="row" style="justify-content:center"><span class="btn" style="background:#fff;color:#1f2933">I'm responding</span><span class="btn" style="background:transparent;color:#fff;border-color:#fff">Dismiss</span></div></div></div>
+          <span class="num" style="left:20%;top:18%">4</span>
+        </div></div><div class="cap">Full-screen alarm with siren and spoken announcement</div></div>
+    </div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Code buttons</b> — 10 hospital codes. A short form asks for department and exact location (required) plus notes for responders.</li>
+      <li><b>Active codes</b> — who is responding and since when; charge nurses, doctors and operators announce <i>All clear</i> with an outcome.</li>
+      <li><b>History</b> with time-to-first-response, feeding the Reports page.</li>
+      <li><b>Alarm</b> — responder departments (or everyone, for facility-wide codes) get a flashing full-screen alarm, siren and voice; non-responders get a banner. If nobody acknowledges, it re-alerts. Also pushed to phones, Teams and webhooks.</li>
+    </ol></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>5</span></div>
+</section>
+
+<!-- =============================== 6. NURSE CALL =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Nurse Call &amp; bedside terminal</h1><div class="sub">Patient requests route to the assigned nurse and escalate automatically</div></div><div class="pg">6</div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:6mm">
+      <div><div class="wf" style="height:120mm"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/nursecall</span></div>
+        <div class="main">
+          <div class="row"><div class="g"><div class="h">Nurse Call</div><div class="hs">Escalates to charge nurse after 60s, overhead page after 120s</div></div><span class="btn">🔔 Raise a request</span><span class="btn">Bedside terminals</span></div>
+          <div class="row mini" style="border-bottom:1px solid var(--line);padding-bottom:2px;position:relative"><b style="color:var(--ink)">All wards</b><span>ICU</span><span>Medical Ward</span><span>Pediatrics</span><span>Surgical Ward</span><span class="num" style="left:-4px;top:-6px">1</span></div>
+          <div class="card" style="position:relative"><div class="t">Open requests <span class="chip r">3</span></div>
+            <div class="row" style="background:#fdecea;padding:2px;border-radius:3px"><span>🛏️</span><div class="g"><b style="font-size:7.5px">Room 502-A</b> <span class="chip">Pediatrics</span> <span class="chip r">Escalated L1</span><div class="mini">Bed exit / fall alarm · assigned …</div></div><span class="mini">1:14</span><span class="btn p">Accept</span><span class="btn">Done</span></div>
+            <div class="row" style="background:#fef3c7;padding:2px;border-radius:3px;margin-top:2px"><span>⚠️</span><div class="g"><b style="font-size:7.5px">Room 305-A</b> <span class="chip">Medical Ward</span><div class="mini">Pain / discomfort · patient J. Dela Paz</div></div><span class="mini">0:40</span><span class="btn p">Accept</span><span class="btn">Done</span></div>
+            <div class="row" style="padding:2px;margin-top:2px"><span>🚻</span><div class="g"><b style="font-size:7.5px">Room 305-B</b> <span class="chip gn">J. Ramirez en route</span></div><span class="mini">0:12</span><span class="btn">Done</span></div>
+            <span class="num" style="right:-3px;top:-4px">2</span></div>
+          <div class="card" style="position:relative"><div class="t">Ward map</div><div class="grid4" style="grid-template-columns:repeat(6,1fr)">
+            <div class="card"><b style="font-size:7px">301</b><div class="row"><span class="chip">A</span><span class="chip">B</span></div></div><div class="card"><b style="font-size:7px">302</b><div class="row"><span class="chip">A</span><span class="chip">B</span></div></div><div class="card"><b style="font-size:7px">305</b><div class="row"><span class="chip a">A</span><span class="chip gn">B</span></div></div><div class="card"><b style="font-size:7px">306</b><div class="row"><span class="chip">A</span><span class="chip">B</span></div></div><div class="card"><b style="font-size:7px">502</b><div class="row"><span class="chip r">A</span></div></div><div class="card"><b style="font-size:7px">ICU-1</b><div class="row"><span class="chip">A</span></div></div></div><span class="num" style="right:-3px;top:-4px">3</span></div>
+          <div class="card" style="position:relative"><div class="t">Room assignments (charge nurses)</div><table class="tbl"><tr><td>301</td><td>Medical Ward</td><td><span class="in" style="width:80px">J. Ramirez ▾</span></td></tr></table><span class="num" style="right:-3px;top:-4px">4</span></div>
+        </div></div><div class="cap">Nurse-station board</div></div>
+      <div><div class="wf dark" style="height:120mm;border-radius:14px"><div class="main dark" style="gap:6px">
+          <div class="row"><div class="g"><div style="font-size:13px;font-weight:800">Room 305 · B ▾</div><div class="mini" style="color:#9fb4c2">Medical Ward · Ramos General Hospital</div></div><div class="mini" style="color:#9fb4c2;text-align:right">Your nurse<br><b style="color:#fff">J. Ramirez, RN</b></div></div>
+          <div style="background:#2563eb;border-radius:8px;padding:6px;text-align:center;font-size:8px;position:relative">🔔 Pain / discomfort sent — your nurse has been notified.<div style="margin-top:3px"><span class="btn">Cancel request</span></div><span class="num" style="right:-3px;top:-4px">6</span></div>
+          <div class="grid2" style="grid-template-columns:1fr 1fr;gap:5px;position:relative">
+            <div style="background:#e2f3f7;color:#0f172a;border-radius:8px;padding:10px 4px;text-align:center;font-weight:700;font-size:8px">🔔<br>Nurse assistance</div><div style="background:#e2f3f7;color:#0f172a;border-radius:8px;padding:10px 4px;text-align:center;font-weight:700;font-size:8px">🚻<br>Bathroom</div>
+            <div style="background:#fde68a;color:#0f172a;border-radius:8px;padding:10px 4px;text-align:center;font-weight:700;font-size:8px">⚠️<br>Pain</div><div style="background:#fde68a;color:#0f172a;border-radius:8px;padding:10px 4px;text-align:center;font-weight:700;font-size:8px">💧<br>IV / pump alarm</div>
+            <div style="background:#dc2626;border-radius:8px;padding:10px 4px;text-align:center;font-weight:700;font-size:8px">🛏️<br>Bed exit / fall</div><div style="background:#dc2626;border-radius:8px;padding:10px 4px;text-align:center;font-weight:700;font-size:8px">🚨<br>Staff emergency</div>
+            <span class="num" style="left:-5px;top:-5px">5</span></div>
+        </div></div><div class="cap">Bedside tablet (no login — secured by a device key)</div></div>
+    </div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Ward tabs</b> — each nurse station sees its own ward.</li>
+      <li><b>Open requests</b> colour-coded by priority with live timers; patient name comes from the HIS (HL7). Level 1 alerts the charge nurse and ward, level 2 makes an overhead page and alerts the switchboard.</li>
+      <li><b>Ward map</b> — every bed's state at a glance (normal / high / critical / nurse en route).</li>
+      <li><b>Assignments</b> — charge nurses choose which nurse receives each room's calls.</li>
+      <li><b>Bedside buttons</b> — large, high-contrast request types.</li>
+      <li><b>Feedback</b> — the patient sees "notified" and then "nurse on the way".</li>
+    </ol></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>6</span></div>
+</section>
+
+<!-- =============================== 7. CONTACT CENTER =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Contact Center &amp; Callbacks</h1><div class="sub">Inbound IVR → queues → agent desktop, with SLA timers and dispositions</div></div><div class="pg">7</div></div>
+  <div class="body">
+    <div class="wf"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/queues</span></div>
+      <div class="main">
+        <div class="row"><div class="g"><div class="h">Contact Center</div><div class="hs">Inbound IVR, skills-based queues and agent desktop</div></div><span class="btn">📋 Callbacks <span class="chip r">3</span></span><span class="num" style="right:2mm;top:2mm">1</span></div>
+        <div class="card" style="border:2px solid var(--green);position:relative"><div class="t"><span><span class="chip gn">Live call</span> Maria Dela Rosa · 0917 555 0142</span><span class="mini">2:31</span></div>
+          <div class="mini">Queue: OPD Appointments · Line: Main line · IVR path 2 · waited 0:14 · <span class="chip">Patient: … MRN RGH-240101</span></div>
+          <div class="row" style="margin-top:3px"><div class="in g" style="height:20px">Call notes…</div><span class="in" style="width:70px">Disposition ▾</span><span class="btn r">End &amp; save</span><span class="btn">Transfer</span></div><span class="num" style="left:-4px;top:-4px">2</span></div>
+        <div class="grid3" style="position:relative">
+          <div class="card" style="border-top:3px solid var(--red)"><div class="t">ER Hotline <span class="btn gr">Logged in</span></div><div class="grid4" style="text-align:center"><div><b>2</b><div class="mini">Waiting</div></div><div><b>14</b><div class="mini">Offered</div></div><div><b>6s</b><div class="mini">Avg wait</div></div><div><b>96%</b><div class="mini">In SLA</div></div></div></div>
+          <div class="card" style="border-top:3px solid #7c3aed"><div class="t">OPD Appointments <span class="btn">Log in</span></div><div class="grid4" style="text-align:center"><div><b>0</b></div><div><b>48</b></div><div><b>21s</b></div><div><b>90%</b></div></div></div>
+          <div class="card" style="border-top:3px solid var(--acc)"><div class="t">Switchboard</div><div class="grid4" style="text-align:center"><div><b>1</b></div><div><b>80</b></div><div><b>12s</b></div><div><b>94%</b></div></div></div>
+          <span class="num" style="left:-4px;top:-4px">3</span></div>
+        <div class="grid2" style="grid-template-columns:1fr 1fr">
+          <div class="card" style="position:relative"><div class="t">Waiting callers</div><div class="row"><span class="dot r"></span><div class="g"><div class="ln m"></div><div class="mini">ER Hotline · IVR 1</div></div><span class="mini">0:21</span><span class="btn gr">Answer</span></div><div class="row"><span class="dot"></span><div class="g"><div class="ln m"></div><div class="mini">Switchboard · IVR 0</div></div><span class="mini">0:05</span><span class="btn gr">Answer</span></div><span class="num" style="right:-3px;top:-4px">4</span></div>
+          <div class="card" style="position:relative"><div class="t">Inbound call simulator <span class="chip">PSTN / SIP trunk</span></div><div class="row"><span class="in g">Caller number</span><span class="in g">Caller name</span></div><div class="row" style="margin-top:3px"><span class="in g">Dialed number (DID)</span><span class="in g">Keys pressed: 9 826 1</span></div><div style="margin-top:3px"><span class="btn p">Place inbound call</span></div><span class="num" style="right:-3px;top:-4px">5</span></div>
+        </div>
+        <div class="card" style="position:relative"><div class="t">Callbacks (missed / abandoned callers)</div><table class="tbl"><tr><th>Caller</th><th>Queue</th><th>Reason</th><th>When</th><th></th></tr><tr><td>Unknown · 0918 …</td><td>Billing</td><td><span class="chip a">abandoned</span></td><td>4m ago</td><td><span class="btn">Claim</span> <span class="btn">Call</span> <span class="btn gr">Done</span></td></tr></table><span class="num" style="right:-3px;top:-4px">6</span></div>
+      </div></div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Callbacks</b> counter links to the callback list.</li>
+      <li><b>Agent desktop</b> for the live caller: which line and IVR path they came through, patient match from phonebook/HIS, notes, disposition, end or transfer (to a queue or extension with a hand-off note). Optional CRM screen-pop.</li>
+      <li><b>Queue cards</b> — waiting, offered today, average wait, service level; agents log in/out per queue.</li>
+      <li><b>Waiting list</b> — priority queues (ER) first; SLA breaches alert supervisors.</li>
+      <li><b>Simulator</b> — stands in for outside calls during testing; it uses the real routing (DID, business hours, holidays, block list, AutoCLIP, IVR menus, dial-by-name).</li>
+      <li><b>Missed-call disposition</b> — abandoned callers become tasks with an outcome.</li>
+    </ol></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>7</span></div>
+</section>
+
+<!-- =============================== 8. SOFTPHONE =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Softphone (every screen)</h1><div class="sub">Multi-line browser phone — internal calls are free peer-to-peer WebRTC</div></div><div class="pg">8</div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;align-items:start">
+      <div><div class="wf" style="font-size:7px"><div class="phone" style="position:static;width:auto;border:0"><div class="ph2">📞 Ext 1411 · Available ▾</div>
+        <div style="padding:4px"><div class="in" style="height:14px;font-size:9px;justify-content:center">1701</div><div class="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span></div><div class="row"><span class="btn">⌫</span><span class="btn gr g">📞 Call</span></div><div class="mini" style="text-align:center;margin-top:2px">8+dept = on-call · *8 pickup · 7500 meeting</div></div></div></div><div class="cap"><span class="nn">1</span>Dialer · type a name to search</div></div>
+      <div><div class="wf"><div class="phone" style="position:static;width:auto;border:0"><div class="ph2">📞 Ext 1701 · Incoming</div>
+        <div style="padding:6px;text-align:center"><span class="chip gn">Incoming</span><div style="font-size:10px;font-weight:800;margin-top:5px">Joanna Cruz, RN</div><div class="mini">Ext 1111 · via Cardiology (ring group 2700)</div><div class="row" style="margin-top:8px"><span class="btn r g">Decline</span><span class="btn gr g">Answer</span></div></div></div></div><div class="cap"><span class="nn">2</span>Incoming · distinctive ringtone per call type</div></div>
+      <div><div class="wf"><div class="phone" style="position:static;width:auto;border:0"><div class="ph2">📞 Ext 1000 · Connected</div>
+        <div style="padding:5px"><div class="row" style="margin-bottom:3px"><span class="btn sm">L1 · Dr. Tan</span><span class="btn">L2 · ⏸</span></div><div style="text-align:center"><span class="chip gn">Connected · 3:12</span> <span class="chip r">● REC</span><div style="font-size:10px;font-weight:800;margin-top:3px">Dr. Richard Tan</div><div class="mini">Ext 1701</div></div>
+          <div class="grid3" style="margin-top:4px;font-size:6.5px;text-align:center"><span class="btn">Mute</span><span class="btn">Hold</span><span class="btn">Keypad</span><span class="btn">Transfer</span><span class="btn">Consult</span><span class="btn">Park</span><span class="btn">Record</span><span class="btn">Add call</span><span class="btn">Video</span><span class="btn">Share</span><span class="btn gr">Complete</span><span></span></div><div style="margin-top:4px"><span class="btn r" style="width:100%">Hang up</span></div></div></div></div><div class="cap"><span class="nn">3</span>In call · two lines, controls</div></div>
+      <div class="col">
+        <div class="wf"><div class="phone" style="position:static;width:auto;border:0"><div class="ph2">📞 Recording message</div><div style="padding:5px;text-align:center"><span class="chip">Recording · 0:08</span><div class="mini" style="margin:3px 0">Voicemail · Dr. Santos · speak after the tone</div><div class="row"><span class="btn g">Discard</span><span class="btn gr g">Send message</span></div></div></div></div><div class="cap"><span class="nn">4</span>Voicemail capture</div>
+        <div class="wf"><div class="phone" style="position:static;width:auto;border:0"><div class="ph2">📞 Monitoring</div><div style="padding:5px;text-align:center"><div class="mini">Whispering to Joy Marquez</div><div class="row" style="margin-top:3px"><span class="btn g">Listen</span><span class="btn p g">Whisper</span><span class="btn g">Barge</span></div></div></div></div><div class="cap"><span class="nn">5</span>Supervisor monitoring</div>
+      </div>
+    </div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Dialer</b> — extensions, ring groups, on-call lines (8+dept), parking slots (7001–7009), meetings (7500+), pickup (*8 / **ext), intercom (*5), speed dial (*99), voicemail (*97), outside numbers.</li>
+      <li><b>Incoming</b> — shows who and through which line; rings on every device the user is signed into, stops everywhere once answered.</li>
+      <li><b>In call</b> — mute, hold with music, keypad (DTMF), blind transfer, consult then <i>Complete</i> (attended transfer), park, record (the other side sees "being recorded"), add a second line, video and screen share, and "move my call to this device" (flip).</li>
+      <li><b>Voicemail</b> — when nobody answers, the caller hears the greeting and records a message, delivered to the mailbox and e-mail.</li>
+      <li><b>Monitoring</b> — supervisors listen, whisper (only the agent hears) or barge in, and can switch mode during the call.</li>
+    </ol>
+    <p class="mini" style="font-size:8.5px;margin-top:6px">Also: call waiting, camp-on (ring me back when they're free), Boss–Secretary screening, forwarding rules and parked-call music.</p></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>8</span></div>
+</section>
+
+<!-- =============================== 9. MEETINGS / TELEMEDICINE =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Meetings &amp; telemedicine</h1><div class="sub">Audio/video rooms for huddles and patient video visits — patients join from a link</div></div><div class="pg">9</div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:1fr 1.15fr 0.8fr;gap:5mm;align-items:start">
+      <div><div class="wf" style="height:100mm"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/meetings</span></div><div class="main">
+        <div class="row"><div class="g"><div class="h">Meetings &amp; telemedicine</div></div><span class="btn p">+ New room</span></div>
+        <div class="card" style="position:relative"><div class="t">🎙️ Daily huddle <span class="chip gn">3 in room</span></div><div class="mini">Dial 7500</div><div class="row" style="margin-top:3px"><span class="btn">📞 Join</span><span class="btn">🔗 Patient link</span><span class="btn">Edit</span></div><span class="num" style="right:-3px;top:-4px">1</span></div>
+        <div class="card"><div class="t">🎥 Telemedicine room 1 <span class="chip">empty</span></div><div class="mini">Dial 7501 · moderator PIN</div><div class="row" style="margin-top:3px"><span class="btn">📞 Join</span><span class="btn">🔗 Patient link</span></div></div>
+        <div class="card"><div class="t">🎙️ Code Blue debrief</div><div class="mini">Dial 7502 · PIN protected</div></div>
+      </div></div><div class="cap">Room list</div></div>
+      <div><div class="wf dark" style="height:100mm"><div class="row" style="padding:4px 6px;border-bottom:1px solid #2c4554;font-size:8px"><b class="g">Telemedicine room 1 · 7501 · 4:12</b><span class="btn">▭</span></div>
+        <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;position:relative">
+          <div class="img" style="background:#1a2730;border-color:#2c4554;color:#9fb4c2;position:relative">camera<div style="position:absolute;left:4px;bottom:4px;font-size:7px">Dr. … (you)</div></div>
+          <div class="img" style="background:#1a2730;border-color:#2c4554;color:#9fb4c2;position:relative">camera<div style="position:absolute;left:4px;bottom:4px;font-size:7px">Patient (guest) <span class="btn" style="font-size:6px">Mute</span> <span class="btn" style="font-size:6px">Remove</span></div></div>
+          <div class="img" style="background:#1a2730;border-color:#2c4554;color:#9fb4c2;grid-column:span 2">shared screen (e.g. X-ray)</div>
+          <span class="num" style="right:2px;top:2px">2</span></div>
+        <div class="row" style="justify-content:center;padding:5px;border-top:1px solid #2c4554;position:relative"><span class="btn">🎙️ Mute</span><span class="btn">📷 Camera off</span><span class="btn">🖥️ Share screen</span><span class="btn">⏺ Record</span><span class="btn">🔗 Invite guest</span><span class="btn r">Leave</span><span class="num" style="left:2px;top:-6px">3</span></div>
+      </div><div class="cap">Room window (staff / moderator)</div></div>
+      <div><div class="wf" style="height:100mm"><div class="chrome"><i></i><span class="url">/meet.html?room=7501&amp;t=…</span></div><div class="main" style="justify-content:center">
+        <div class="card" style="padding:7px;position:relative"><b style="font-size:9px">Join your consultation</b><div class="mini" style="margin:3px 0 5px">Your clinician sent you this private link.</div><div class="in">Your full name</div><div class="row mini" style="margin:4px 0"><span class="dot"></span>I agree to the privacy notice (RA 10173)</div><span class="btn p" style="width:100%">Join visit</span><span class="num" style="right:-3px;top:-4px">4</span></div>
+        <div class="mini" style="text-align:center">No app · no account · camera &amp; mic only</div>
+      </div></div><div class="cap">Patient's phone / laptop</div></div>
+    </div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Rooms</b> show who is inside; anyone can join by dialing the room number. Rooms can need a PIN, with a separate moderator PIN.</li>
+      <li><b>Video grid</b> — moderators can mute or remove participants.</li>
+      <li><b>Controls</b> — mute, camera, screen share, recording (saved to Recordings) and a one-time patient invite link (a new link cancels the old one).</li>
+      <li><b>Patient page</b> — name and consent, then straight into the room. When removed or finished: "Visit ended".</li>
+    </ol></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>9</span></div>
+</section>
+
+<!-- =============================== 10. MESSAGING / INBOX =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Messaging &amp; omnichannel inbox</h1><div class="sub">Secure staff chat with STAT acknowledgement · patient messages from SMS, Viber, Messenger</div></div><div class="pg">10</div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm">
+      <div><div class="wf" style="height:118mm"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/messages</span></div>
+        <div style="flex:1;display:grid;grid-template-columns:30mm 1fr">
+          <div class="side" style="background:#fff;position:relative"><div class="mini">BROADCAST</div><div class="n">📢 All staff</div><div class="mini" style="margin-top:4px">DEPARTMENTS</div><div class="n on"># Emergency Room</div><div class="n"># Medical Ward <span class="chip r">new</span></div><div class="n"># Pharmacy</div><div class="mini" style="margin-top:4px">DIRECT · + New</div><div class="n">Dr. Tan</div><div class="n">J. Cruz</div><span class="num" style="right:-2px;top:6px">1</span></div>
+          <div class="main"><div class="row"><b class="g" style="font-size:8.5px"># Emergency Room</b></div>
+            <div class="card" style="max-width:80%"><div class="mini">J. Cruz · 10:42</div><div class="ln"></div><div class="ln m"></div></div>
+            <div class="card" style="max-width:80%;border:2px solid var(--red);position:relative"><div class="mini">Dr. Santos · <span class="chip r">STAT</span></div><div class="ln"></div><div class="mini">Not yet acknowledged <span class="btn p">Acknowledge</span></div><span class="num" style="right:-3px;top:-4px">2</span></div>
+            <div class="card" style="max-width:80%;align-self:flex-end;background:#e0f2f7;border-color:transparent"><div class="mini">You · 10:45 · <span class="chip a">URGENT</span></div><div class="ln"></div><div class="mini">✓ Acknowledged by …</div></div>
+            <div class="row" style="margin-top:auto;position:relative"><span class="in g" style="height:16px">Message # Emergency Room…</span><span class="in">Normal ▾</span><span class="btn p">Send</span><span class="num" style="right:-3px;top:-5px">3</span></div>
+          </div></div></div><div class="cap">Staff messaging</div></div>
+      <div><div class="wf" style="height:118mm"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/inbox</span></div>
+        <div style="flex:1;display:grid;grid-template-columns:34mm 1fr">
+          <div class="side" style="background:#fff;position:relative"><div class="row"><span class="in g">open ▾</span><span class="btn p">+ SMS</span></div><div class="n on" style="margin-top:4px">💬 Maria D. <span class="chip">2</span></div><div class="n">🟣 Viber user</div><div class="n">🔵 Messenger user</div><span class="num" style="right:-2px;top:14px">4</span></div>
+          <div class="main"><div class="row"><div class="g"><b style="font-size:8.5px">Maria D.</b><div class="mini">sms · +63917… · assigned to …</div></div><span class="btn">Assign to me</span><span class="btn">📞</span><span class="btn">Close</span></div>
+            <div class="card" style="max-width:80%"><div class="mini">Maria D.</div><div class="ln"></div></div><div class="card" style="max-width:80%;align-self:flex-end;background:#e0f2f7;border-color:transparent"><div class="mini">Agent</div><div class="ln"></div><div class="ln s"></div></div>
+            <div class="row" style="margin-top:auto;position:relative"><span class="in g" style="height:16px">Reply via sms…</span><span class="btn p">Send</span><span class="num" style="right:-3px;top:-5px">5</span></div>
+          </div></div></div><div class="cap">Omnichannel inbox (operators / agents)</div></div>
+    </div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Channels</b> — all-staff broadcast, every department, and direct messages; unread markers.</li>
+      <li><b>STAT / Urgent</b> messages need an explicit acknowledgement, show who acknowledged, sound an alert, and text offline recipients by SMS.</li>
+      <li><b>Composer</b> — Enter to send, priority picker.</li>
+      <li><b>Conversations</b> from SMS, Viber and Facebook Messenger in one queue with unread counts.</li>
+      <li><b>Reply</b> goes out through the same channel; assign, call back, close.</li>
+    </ol>
+    <p class="mini" style="font-size:8.5px;margin-top:6px">Overhead Paging uses a similar simple form: zone, priority, message, templates, voice preview, and a list of recent pages.</p></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>10</span></div>
+</section>
+
+<!-- =============================== 11. PERSONAL: VOICEMAIL / RECORDINGS / SETTINGS =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Voicemail, recordings &amp; my settings</h1><div class="sub">Personal screens every staff member has</div></div><div class="pg">11</div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm">
+      <div class="col">
+        <div class="wf" style="position:relative"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/voicemail</span></div><div class="main"><div class="h">Voicemail</div>
+          <table class="tbl"><tr><th></th><th>From</th><th>Mailbox</th><th>Received</th><th>Message</th><th></th></tr>
+          <tr><td><span class="chip r">NEW</span></td><td>Paolo Garcia</td><td>My mailbox</td><td>10:31</td><td><span class="in" style="width:60px">▶ ━━━━ 0:24</span></td><td><span class="btn">Call back</span> <span class="btn">E-mail</span> <span class="btn">🗑</span></td></tr>
+          <tr><td></td><td>Outside caller</td><td>Billing (group)</td><td>Yesterday</td><td><span class="in" style="width:60px">▶ ━━━━ 0:41</span></td><td><span class="btn">Save</span></td></tr></table></div><span class="num" style="right:3px;top:20px">1</span></div>
+        <div class="wf" style="position:relative"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/recordings</span></div><div class="main"><div class="row"><div class="h g">Call recordings</div><span class="in" style="width:50px">30 days ▾</span></div>
+          <table class="tbl"><tr><th>When</th><th>Call</th><th>Type</th><th>Length</th><th>Recording</th></tr><tr><td>09:14</td><td>Agent → caller</td><td><span class="chip">call</span></td><td>4:02</td><td><span class="in" style="width:60px">▶ ━━━━</span></td></tr><tr><td>Mon</td><td>Daily huddle</td><td><span class="chip">conference</span></td><td>11:40</td><td><span class="in" style="width:60px">▶ ━━━━</span></td></tr></table></div><span class="num" style="right:3px;top:20px">2</span></div>
+      </div>
+      <div class="wf" style="position:relative"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/settings</span></div><div class="main">
+        <div class="h">My settings</div>
+        <div class="row mini" style="border-bottom:1px solid var(--line);padding-bottom:2px"><b style="color:var(--ink)">Calls &amp; forwarding</b><span>Voicemail</span><span>Boss / secretary</span><span>Ringtones</span><span>Security &amp; devices</span><span>Speed dials</span></div>
+        <table class="tbl"><tr><th>Forward when…</th><th>On</th><th>Forward to</th></tr><tr><td><b>Always</b></td><td><span class="dot"></span></td><td><span class="in">ext, mobile or vm</span></td></tr><tr><td><b>Busy / DND</b></td><td><span class="dot f"></span></td><td><span class="in">vm</span></td></tr><tr><td><b>No answer</b> (30s)</td><td><span class="dot f"></span></td><td><span class="in">09171234567</span></td></tr><tr><td><b>Unavailable</b></td><td><span class="dot"></span></td><td><span class="in"></span></td></tr></table>
+        <div class="row mini"><span class="dot f"></span>Call waiting <span class="dot f"></span>Accept intercom</div>
+        <div class="row"><span class="in g">Recording: On demand ▾</span><span class="in g">E-mail</span><span class="in g">Mobile</span></div>
+        <div><span class="btn p">Save</span></div>
+        <div class="card"><div class="t">Security &amp; devices</div><div class="row"><span class="chip a">2FA off</span><span class="btn p">Set up 2FA</span><span class="btn">Change password</span><span class="btn">Enable notifications</span></div><div class="mini" style="margin-top:3px">Desk-phone / SIP-app credentials (show / regenerate)</div></div>
+      </div><span class="num" style="right:3px;top:20px">3</span></div>
+    </div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Voicemail</b> — personal and department (group) mailboxes, play in the browser, call back, e-mail the audio, save or delete. Desk phones: dial *97.</li>
+      <li><b>Recordings</b> — calls and meetings; each playback is logged in the audit trail; admins can delete; retention policy applies.</li>
+      <li><b>My settings</b> — forwarding (always / busy / no answer / unavailable to an extension, mobile or voicemail), call waiting, intercom, recording policy; voicemail greeting, PIN and announcement-only mode; Boss–Secretary filtering with a VIP list; distinctive ringtones per call type; 2FA, password, push notifications, SIP credentials; personal speed dials.</li>
+    </ol></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>11</span></div>
+</section>
+
+<!-- =============================== 12. PBX & ROUTING =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>PBX &amp; routing (administrators)</h1><div class="sub">Everything a PBX does, configured in one place</div></div><div class="pg">12</div></div>
+  <div class="body">
+    <div class="wf"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/pbx</span></div><div class="main">
+      <div class="h">PBX &amp; routing</div>
+      <div class="row mini w" style="border-bottom:1px solid var(--line);padding-bottom:2px;position:relative"><span>Gateway</span><span>SIP trunks</span><b style="color:var(--ink);border-bottom:2px solid var(--ink)">Inbound routes</b><span>Outbound routes</span><span>IVR menus</span><span>Hours &amp; holidays</span><span>Prompts &amp; music</span><span>Block list &amp; PINs</span><span>Speed dial</span><span>Call rates</span><span>IP phones</span><span>Call settings</span><span class="num" style="right:0;top:-6px">1</span></div>
+      <div class="card" style="position:relative"><div class="t">Inbound routes <span class="btn p">+ Add</span></div><div class="mini">Patterns: X=0-9, Z=1-9, N=2-9, [..] set, . one or more — or /regex/</div>
+        <table class="tbl"><tr><th>Name</th><th>DID</th><th>Caller ID</th><th>Hours</th><th>Open</th><th>Closed</th><th>DNIS label</th><th></th></tr>
+        <tr><td>ER direct line</td><td>0459610911</td><td>any</td><td>24/7</td><td>Queue: ER Hotline</td><td>—</td><td>ER Direct</td><td><span class="btn">Edit</span></td></tr>
+        <tr><td>Main hospital line</td><td>any</td><td>any</td><td>OPD &amp; Billing hours</td><td>IVR: Main menu</td><td>IVR: After-hours</td><td>Main line</td><td><span class="btn">Edit</span></td></tr></table><span class="num" style="right:-3px;top:-4px">2</span></div>
+      <div class="grid2" style="grid-template-columns:1.3fr 1fr">
+        <div class="card" style="position:relative"><div class="t">Edit IVR — Main menu</div><div class="in" style="height:16px">Greeting (text-to-speech) or recorded prompt…</div>
+          <table class="tbl" style="margin-top:3px"><tr><th>Key</th><th>Label</th><th>Action</th><th>Target</th></tr><tr><td>1</td><td>Emergency Room</td><td>Queue ▾</td><td>ER Hotline</td></tr><tr><td>2</td><td>OPD appointments</td><td>Queue ▾</td><td>OPD</td></tr><tr><td>9</td><td>Dial by name</td><td>Dial by name ▾</td><td></td></tr><tr><td>0</td><td>Operator</td><td>Queue ▾</td><td>Switchboard</td></tr></table><span class="num" style="right:-3px;top:-4px">3</span></div>
+        <div class="card" style="position:relative"><div class="t">Gateway</div><div class="grid3"><div class="kpi"><div class="l">Media engine</div><div class="v" style="font-size:9px">Browser P2P</div></div><div class="kpi"><div class="l">Registrations</div><div class="v">0</div></div><div class="kpi"><div class="l">Channels</div><div class="v">0</div></div></div><div class="mini" style="margin-top:3px">Engine settings · WebRTC network (STUN/TURN) · diagnostic console · registered devices</div><span class="num" style="right:-3px;top:-4px">4</span></div>
+      </div>
+    </div></div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Twelve tabs</b> cover the whole PBX. They share one table-plus-edit-form pattern, so every list (trunks, routes, holidays, block list, PINs, speed dials, rates, IP phones) looks and behaves the same.</li>
+      <li><b>Inbound routes</b> — by dialed number and caller ID, with a destination when open, closed and on holidays (Holy Week and National Heroes Day are calculated automatically).</li>
+      <li><b>IVR editor</b> — 12 keys, sub-menus, dial-by-name, direct extension dialing, recorded or spoken greetings.</li>
+      <li><b>Gateway</b> — which voice engine carries outside calls and desk phones, plus remote-access (TURN) settings.</li>
+    </ol>
+    <p class="mini" style="font-size:8.5px;margin-top:6px">Outbound routes add PIN, role, country and rate-limit rules; IP phones have auto-provisioning (Yealink, Grandstream, Fanvil).</p></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>12</span></div>
+</section>
+
+<!-- =============================== 13. SYSTEM =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>System &amp; Administration</h1><div class="sub">Security, integrations, operations — and user management</div></div><div class="pg">13</div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm">
+      <div class="wf" style="position:relative"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/system · Security</span></div><div class="main">
+        <div class="row mini w" style="border-bottom:1px solid var(--line);padding-bottom:2px"><b style="color:var(--ink)">Security</b><span>API &amp; interfaces</span><span>Integrations</span><span>Notifications</span><span>Backup</span><span>Health</span><span>Troubleshooting</span><span>Event log</span></div>
+        <div class="grid4" style="grid-template-columns:repeat(5,1fr)"><div class="kpi"><div class="l">Failed sign-ins 24h</div><div class="v">3</div></div><div class="kpi"><div class="l">Auto-blocked IPs</div><div class="v">1</div></div><div class="kpi"><div class="l">Staff with 2FA</div><div class="v">8/36</div></div><div class="kpi"><div class="l">Transport</div><div class="v" style="font-size:9px">HTTPS</div></div><div class="kpi"><div class="l">Blocklist</div><div class="v">0</div></div></div>
+        <div class="card"><div class="t">Password &amp; sign-in policy</div><div class="row w"><span class="in">Min length 10</span><span class="mini"><span class="dot f"></span> upper <span class="dot f"></span> lower <span class="dot f"></span> number</span><span class="in">Lock after 5</span><span class="in">2FA roles: admin</span></div></div>
+        <div class="card"><div class="t">IP rules <span class="btn p">Add rule</span></div><table class="tbl"><tr><td><span class="chip r">block</span></td><td>203.0.113.0/24</td><td>auto-defense</td><td>until 14:20</td></tr></table></div>
+      </div><span class="num" style="right:3px;top:22px">1</span></div>
+      <div class="col">
+        <div class="wf" style="position:relative"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/system · System health</span></div><div class="main"><div class="grid4"><div class="kpi"><div class="l">CPU</div><div class="v">4%</div><div class="ln d"></div></div><div class="kpi"><div class="l">Memory</div><div class="v">61%</div><div class="ln d"></div></div><div class="kpi"><div class="l">Event loop</div><div class="v">2ms</div></div><div class="kpi"><div class="l">PBX / trunks</div><div class="v" style="font-size:9px">online · 2/2</div></div></div></div><span class="num" style="right:3px;top:22px">2</span></div>
+        <div class="wf" style="position:relative"><div class="chrome"><i></i><i></i><i></i><span class="url">/#/admin · Users &amp; extensions</span></div><div class="main"><div class="row"><span class="btn">⬇ Export users CSV</span><span class="btn">⬆ Import users CSV</span><span class="btn p" style="margin-left:auto">+ New user</span></div>
+          <table class="tbl"><tr><th>Name</th><th>Username</th><th>Role</th><th>Dept</th><th>Ext</th><th></th></tr><tr><td>…</td><td>n.ramirez</td><td>Nurse</td><td>Medical Ward</td><td>1412</td><td><span class="btn">Edit</span> <span class="btn">Reset password</span> <span class="btn">Unlock</span></td></tr></table></div><span class="num" style="right:3px;top:22px">3</span></div>
+      </div>
+    </div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Security</b> — password policy, lockout, mandatory 2FA by role, admin-network restriction, IP allow/block rules with auto-defense, global anti-hacking blocklist, country filtering.</li>
+      <li><b>Operations</b> — live health charts; backup &amp; restore and archiving to a network drive; ping/port/WebRTC tests and server log; event log.</li>
+      <li><b>Users</b> — create, edit, deactivate, reset password, unlock / reset 2FA, CSV import with dry-run validation and export; audit trail tab.</li>
+    </ol>
+    <h3 style="margin-top:8px">Other tabs</h3><p class="mini" style="font-size:8.5px"><b>API &amp; interfaces:</b> API keys with scopes, signed webhooks, AMI / SNMP / LDAP-phonebook ports.<br><b>Integrations:</b> Microsoft sign-in, Active Directory, Teams, SMS, Viber, Messenger, HL7, FHIR, CRM screen-pop, each with a test button.<br><b>Notifications:</b> e-mail (SMTP) and which events alert IT.</p></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>13</span></div>
+</section>
+
+<!-- =============================== 14. WALLBOARD =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Wallboard (TV display)</h1><div class="sub">For nurse stations and the switchboard — large type, readable across the room</div></div><div class="pg">14</div></div>
+  <div class="body">
+    <div class="wf dark" style="border-radius:10px;padding:8px;position:relative">
+      <div class="row" style="font-size:11px"><b class="g">Ramos General Hospital · CareConnect wallboard</b><span class="in" style="width:80px;color:#9fb4c2;border-color:#2c4554">All wards ▾</span><b style="font-size:22px">09:31 PM</b><span class="btn">Exit</span></div>
+      <div style="background:#1d4ed8;border-radius:8px;padding:7px 10px;font-size:15px;font-weight:900;margin:6px 0;position:relative">🚨 Code Blue — Room 308 bed A · 0:41 · 2 responding<span class="num" style="right:-4px;top:-5px">1</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1">
+        <div class="card" style="position:relative"><b style="font-size:12px">Nurse calls <span class="chip r">2</span></b>
+          <div class="row" style="background:#7f1d1d;border-radius:6px;padding:5px;margin-top:4px;font-size:10px"><b style="font-size:16px">502-A</b><span class="g">🛏️ Bed exit / fall<div class="mini" style="color:#fca5a5">ESCALATED L1</div></span><b style="font-size:16px">1:14</b></div>
+          <div class="row" style="background:#78350f;border-radius:6px;padding:5px;margin-top:4px;font-size:10px"><b style="font-size:16px">305-A</b><span class="g">⚠️ Pain / discomfort<div class="mini" style="color:#fcd34d">J. Ramirez, RN</div></span><b style="font-size:16px">0:40</b></div>
+          <span class="num" style="right:-3px;top:-4px">2</span></div>
+        <div class="card" style="position:relative"><b style="font-size:12px">Callers waiting <span class="chip r">3</span></b>
+          <div class="row" style="padding:4px;font-size:10px"><span class="dot r"></span><span class="g">ER Hotline<div class="mini">2 agents · SLA 96%</div></span><b style="font-size:16px">2</b><b style="color:#f87171">0:52</b></div>
+          <div class="row" style="padding:4px;font-size:10px"><span class="dot"></span><span class="g">Switchboard<div class="mini">1 agent · SLA 94%</div></span><b style="font-size:16px">1</b><b>0:08</b></div>
+          <span class="num" style="right:-3px;top:-4px">3</span></div>
+        <div class="card"><b style="font-size:12px">On call now</b><div class="row" style="padding:3px;font-size:9px"><span class="g"><b>Cardiology</b><div class="mini">…</div></span><b>82700</b></div><div class="row" style="padding:3px;font-size:9px"><span class="g"><b>Emergency Room</b><div class="mini">…</div></span><b>82000</b></div></div>
+        <div class="card"><b style="font-size:12px">Staff online</b><div style="font-size:30px;font-weight:900">28<span style="font-size:13px;color:#9fb4c2"> / 36</span></div><div class="mini">3 internal calls · 1 meeting · 0 parked</div></div>
+      </div>
+    </div>
+    <div class="notes"><h3>Call-outs</h3><ol>
+      <li><b>Code banner</b> flashes across the top for any active emergency code.</li>
+      <li><b>Nurse calls</b> — room/bed in large type, colour by priority, live timers turning red when late; filter to one ward (remembered per TV).</li>
+      <li><b>Queues</b> — waiting count and the longest wait per queue.</li>
+    </ol>
+    <p class="mini" style="font-size:8.5px;margin-top:6px">Opened from the Command Center's "Wallboard" button. Updates live, with no softphone or menus shown.</p></div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>14</span></div>
+</section>
+
+<!-- =============================== 15. ARCHITECTURE =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>How it fits together</h1><div class="sub">As built today, and the approved move to Vercel + Supabase</div></div><div class="pg">15</div></div>
+  <div class="body full">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8mm">
+      <div><h3 style="font-size:11px;margin:0 0 5px">As built (running on this Mac today)</h3>
+        <div class="arch">
+          <div class="box" style="background:var(--fill)"><h4>Browsers</h4><p>Staff console · wallboard · bedside tablets · patient video page · Chrome extension · installable app</p></div>
+          <div style="text-align:center;font-size:12px">⇅ HTTPS + live updates</div>
+          <div class="box"><h4>CareConnect server (Node.js, zero dependencies)</h4><p>Web app · REST API · call routing brain · escalation engine · SQLite database · voicemail, recordings, backups on disk</p></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div class="box"><h4>Voice</h4><p>Browser-to-browser calls today. FreeSWITCH gateway written and tested against a simulator; on hold because it needs Linux.</p></div>
+            <div class="box"><h4>Integrations</h4><p>HL7 · FHIR · LDAP/AD · SNMP · AMI · SMTP · SMS · Viber · Messenger · Teams · webhooks · Web Push</p></div>
+          </div>
+        </div></div>
+      <div><h3 style="font-size:11px;margin:0 0 5px">Approved next (plan saved, not started)</h3>
+        <div class="arch">
+          <div class="box" style="background:var(--fill)"><h4>Same browser app</h4><p>Unchanged screens; live updates via Supabase Realtime</p></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div class="box"><h4>Vercel (Singapore)</h4><p>Web app + API functions · scheduled jobs</p></div>
+            <div class="box"><h4>Supabase (Singapore)</h4><p>Postgres · Realtime · Storage for voicemail &amp; recordings · timers</p></div>
+          </div>
+          <div class="box"><h4>Twilio voice</h4><p>Philippine phone numbers, IVR and queues for outside callers, desk phones (SIP), browser calling — replaces FreeSWITCH. Internal calls stay free browser-to-browser.</p></div>
+          <div class="box"><h4>CareConnect Agent (hospital Mac, native)</h4><p>Hospital-network jobs that need an always-on listener: HL7 from the HIS, LDAP phonebook for desk phones, SNMP, AMI, network-drive archive</p></div>
+        </div></div>
+    </div>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>15</span></div>
+</section>
+
+<!-- =============================== 16. STATUS =============================== -->
+<section class="page">
+  <div class="ph"><div><h1>Build status</h1><div class="sub">What is done, what is verified, what is pending</div></div><div class="pg">16</div></div>
+  <div class="body full">
+    <table class="tbl status">
+      <tr><th style="width:30%">Area</th><th style="width:14%">Status</th><th>Notes</th></tr>
+      <tr><td><b>Core console</b> — dashboard, operator panel, codes, nurse call, on-call, messaging, paging, directory, reports, admin</td><td class="ok">Built · tested</td><td>51 automated end-to-end checks pass; checked in the browser</td></tr>
+      <tr><td><b>Phone system features</b> — forwarding, call waiting, park/pickup, transfers, monitoring, conferences, voicemail, recording, camp-on, boss–secretary, video</td><td class="ok">Built · tested</td><td>72 automated checks pass; live two-console calls, park/retrieve and telemedicine verified in the browser</td></tr>
+      <tr><td><b>Routing</b> — inbound/outbound routes, IVR menus, hours &amp; holidays, block list, PINs, rates</td><td class="ok">Built · tested</td><td>Exercised through the inbound simulator and policy tests</td></tr>
+      <tr><td><b>Security &amp; operations</b> — 2FA, lockout, IP rules, API keys, backups, health, troubleshooting</td><td class="ok">Built · tested</td><td>Production mode (no demo data, forced admin password change) verified on a clean database</td></tr>
+      <tr><td><b>Protocols</b> — SMTP, LDAP, SNMP, AMI, HL7, webhooks</td><td class="ok">Built · tested</td><td>Real round-trips in the test suite (mock e-mail server)</td></tr>
+      <tr><td><b>Third-party accounts</b> — SMS, Viber, Messenger, Microsoft sign-in, Teams, FHIR, Active Directory</td><td class="wait">Built · needs accounts</td><td>Each has a test button in System → Integrations</td></tr>
+      <tr><td><b>Outside phone lines &amp; desk phones</b></td><td class="wait">Paused</td><td>FreeSWITCH gateway built but needs Linux; replaced in the new plan by Twilio</td></tr>
+      <tr><td><b>Move to Vercel + Supabase</b> (database, realtime, storage, Twilio voice, macOS agent)</td><td class="todo">Planned · on hold</td><td>Plan approved and saved; work starts on your go-ahead</td></tr>
+      <tr><td><b>Camera / two-way audio</b></td><td class="wait">Not yet seen</td><td>The in-app browser blocks the microphone and camera; needs a test in Chrome or Safari with two people</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>CareConnect · Wireframes</span><span>16</span></div>
+</section>
+
+</body>
+</html>

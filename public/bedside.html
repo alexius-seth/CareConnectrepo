@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedside Terminal</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <style>
+    body { background: var(--side); color: #fff; }
+    .bs { max-width: 560px; margin: 0 auto; padding: 20px 16px; min-height: 100%; display: flex; flex-direction: column; gap: 16px; }
+    .bs header { display: flex; justify-content: space-between; align-items: center; }
+    .bs-room { font-size: 28px; font-weight: 800; }
+    .bs .btn { color: #0f172a; background: #fff; border: 0; }
+    .bs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .bs-btn { border: 0; border-radius: 18px; min-height: 110px; font-size: 18px; font-weight: 700; color: #0f172a; background: #e2f3f7; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .bs-btn span { font-size: 34px; }
+    .bs-btn.p2 { background: #fde68a; }
+    .bs-btn.p3 { background: #dc2626; color: #fff; }
+    .bs-btn:active { transform: scale(.98); }
+    .status { border-radius: 16px; padding: 18px; background: #ffffff14; text-align: center; font-size: 18px; }
+    .status.ok { background: #16a34a; }
+    .status.wait { background: #2563eb; animation: pulse 1.6s infinite; }
+    .bs select { width: auto; background: #ffffff14; color: #fff; border-color: #ffffff44; }
+  </style>
+</head>
+<body>
+  <div class="bs" id="bs"><div class="status">Loading…</div></div>
+  <script type="module" src="/js/bedside.js"></script>
+</body>
+</html>

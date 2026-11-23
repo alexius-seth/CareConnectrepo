@@ -1,0 +1,18 @@
+{
+  "name": "CareConnect — Ramos General Hospital",
+  "short_name": "CareConnect",
+  "description": "Hospital unified communications: calls, emergency codes, nurse call, messaging and telemedicine.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b2530",
+  "theme_color": "#0e7490",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Emergency codes", "url": "/#/codes" },
+    { "name": "Nurse call", "url": "/#/nursecall" },
+    { "name": "Voicemail", "url": "/#/voicemail" }
+  ]
+}

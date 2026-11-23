@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "CareConnect Click-to-Call",
+  "version": "1.0.0",
+  "description": "Call any phone number on a web page (HIS, EMR, CRM, e-mail) through your CareConnect extension.",
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "action": { "default_title": "CareConnect", "default_popup": "options.html" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }]
+}
